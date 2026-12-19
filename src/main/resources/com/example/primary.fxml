@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/13"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.Controllers.PrimaryController"
+            stylesheets="@app.css">
+
+    <top>
+        <HBox spacing="12" styleClass="topbar">
+            <padding>
+                <Insets top="12" right="16" bottom="12" left="16"/>
+            </padding>
+            <Label text="Controle de Contas" styleClass="app-title"/>
+            <Label fx:id="lblUsuarioAtivo" text="Usuário: nenhum selecionado" styleClass="badge"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Usuário">
+                    <VBox spacing="12">
+                        <padding>
+                            <Insets top="16" right="16" bottom="16" left="16"/>
+                        </padding>
+                        <GridPane hgap="10" vgap="10">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="140" prefWidth="150"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <Label text="Nome:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtNomeUsuario" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="E-mail:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtEmailUsuario" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                            <Label text="Senha:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <PasswordField fx:id="txtSenhaUsuario" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                            <Label text="Confirmar senha:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <PasswordField fx:id="txtConfirmarSenhaUsuario" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                            <Label text="Nascimento:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <DatePicker fx:id="dpNascimentoUsuario" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                            <Label text="Endereço:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtEnderecoUsuario" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                            <Label text="Renda mensal:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtRendaMensal" promptText="0.00" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                            <Label text="Carteira:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtCarteira" promptText="0.00" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+                        <HBox spacing="10">
+                            <Button text="Salvar usuário" onAction="#onSalvarUsuario" styleClass="btn-primary"/>
+                            <Button text="Limpar" onAction="#onLimparUsuario"/>
+                            <Button text="Ir para Contas" onAction="#onIrParaContas"/>
+                        </HBox>
+                    </VBox>
+                </Tab>
+
+                <Tab text="Contas">
+                    <VBox spacing="12">
+                        <padding>
+                            <Insets top="16" right="16" bottom="16" left="16"/>
+                        </padding>
+                        <GridPane hgap="10" vgap="10">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="140" prefWidth="150"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <Label text="Usuário:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbUsuarioConta" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Nome da conta:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtNomeConta" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="Valor:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtValorConta" promptText="0.00" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                            <Label text="Vencimento:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <DatePicker fx:id="dpVencimentoConta" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                            <Label text="Situação:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbSituacaoConta" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                            <Label text="Categoria:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtCategoriaConta" promptText="Ex.: Luz, Água, Internet" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                            <Label text="Observações:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                            <TextArea fx:id="txtObservacoesConta" prefRowCount="2" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+                        <HBox spacing="10">
+                            <Button text="Salvar conta" onAction="#onSalvarConta" styleClass="btn-primary"/>
+                            <Button text="Marcar Pago / Não Pago" onAction="#onAlternarSituacao"/>
+                            <Button text="Excluir" onAction="#onExcluirConta" styleClass="btn-danger"/>
+                        </HBox>
+
+                        <TableView fx:id="tblContas" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colNomeConta" text="Conta" prefWidth="200"/>
+                                <TableColumn fx:id="colValorConta" text="Valor" prefWidth="110"/>
+                                <TableColumn fx:id="colVencimentoConta" text="Vencimento" prefWidth="130"/>
+                                <TableColumn fx:id="colSituacaoConta" text="Situação" prefWidth="120"/>
+                                <TableColumn fx:id="colCategoriaConta" text="Categoria" prefWidth="140"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+                <Tab text="Edição">
+                    <VBox spacing="12" style="-fx-padding: 16;">
+                        <Label fx:id="lblStatusEdicao" text="Faça login para editar usuário e contas." />
+
+                        <VBox fx:id="boxLoginEdicao" spacing="8" maxWidth="400">
+                            <Label text="Login da conta" />
+                            <TextField fx:id="txtLoginEmail" promptText="E-mail" />
+                            <PasswordField fx:id="txtLoginSenha" promptText="Senha" />
+                            <Button text="Entrar" onAction="#onEntrarEdicao" />
+                        </VBox>
+
+                        <VBox fx:id="boxConteudoEdicao" spacing="12" visible="false" managed="false">
+                            <Button text="Sair da edição" onAction="#onSairEdicao" />
+
+                            <TextField fx:id="txtEditNomeUsuario" promptText="Nome" />
+                            <TextField fx:id="txtEditEmailUsuario" promptText="E-mail" />
+                            <TextField fx:id="txtEditRendaMensal" promptText="Renda mensal" />
+                            <TextField fx:id="txtEditCarteira" promptText="Carteira" />
+                            <TextField fx:id="txtEditEnderecoUsuario" promptText="Endereço" />
+                            <Button text="Salvar usuário" onAction="#onSalvarEdicaoUsuario" />
+
+                            <TableView fx:id="tblEditContas" prefHeight="160">
+                                <columns>
+                                    <TableColumn fx:id="colEditNomeConta" text="Nome" />
+                                    <TableColumn fx:id="colEditValorConta" text="Valor" />
+                                    <TableColumn fx:id="colEditVencimentoConta" text="Vencimento" />
+                                    <TableColumn fx:id="colEditSituacaoConta" text="Situação" />
+                                </columns>
+                            </TableView>
+
+                            <TextField fx:id="txtEditNomeConta" promptText="Nome da conta" />
+                            <TextField fx:id="txtEditValorConta" promptText="Valor" />
+                            <DatePicker fx:id="dpEditVencimentoConta" />
+                            <ComboBox fx:id="cmbEditSituacaoConta" />
+                            <TextField fx:id="txtEditCategoriaConta" promptText="Categoria" />
+                            <Button text="Salvar conta" onAction="#onSalvarEdicaoConta" />
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <Label text="Vencimento de:" />
+                                <DatePicker fx:id="dpImpressaoInicio" promptText="Mês atual (início)" />
+                                <Label text="até:" />
+                                <DatePicker fx:id="dpImpressaoFim" promptText="Mês atual (fim)" />
+                                <Button text="Limpar período" onAction="#onLimparPeriodoImpressao" />
+                                <Button text="Imprimir contas" onAction="#onImprimirContas" />
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="statusbar">
+            <padding>
+                <Insets top="8" right="16" bottom="8" left="16"/>
+            </padding>
+            <Label fx:id="lblStatus" text="Pronto."/>
+        </HBox>
+    </bottom>
+</BorderPane>

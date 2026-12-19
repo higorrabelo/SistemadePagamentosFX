@@ -1,0 +1,11 @@
+com\Controllers\SecondaryController.class
+com\Repositories\ContaRepository.class
+com\Models\Conta$Situacao.class
+com\Controllers\App.class
+com\Repositories\JpaUtil.class
+com\Models\Conta.class
+com\Repositories\UsuarioRepository.class
+module-info.class
+com\Controllers\PrimaryController.class
+com\Models\Usuario.class
+com\Controllers\PrimaryController$1.class

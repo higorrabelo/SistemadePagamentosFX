@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             version="3.2">
+
+    <persistence-unit name="contasPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <class>com.Models.Usuario</class>
+        <class>com.Models.Conta</class>
+
+        <properties>
+            <!-- Conexão PostgreSQL -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5433/contas_db"/>
+            <property name="jakarta.persistence.jdbc.user" value="postgres"/>
+            <property name="jakarta.persistence.jdbc.password" value="higor20"/>
+
+            <!-- Criação/atualização automática das tabelas -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+
+            <!-- Logs de SQL no console (útil durante o desenvolvimento) -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+
+            <!-- Opcional no Hibernate 7: ele já detecta pelos metadados JDBC -->
+            <!-- <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/> -->
+        </properties>
+    </persistence-unit>
+
+</persistence>
