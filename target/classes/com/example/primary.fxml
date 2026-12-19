@@ -30,6 +30,7 @@
             </padding>
             <Label text="Controle de Contas" styleClass="app-title"/>
             <Label fx:id="lblUsuarioAtivo" text="Usuário: nenhum selecionado" styleClass="badge"/>
+            <Button text="Sair" onAction="#saida" styleClass="btn-primary"/>
         </HBox>
     </top>
 

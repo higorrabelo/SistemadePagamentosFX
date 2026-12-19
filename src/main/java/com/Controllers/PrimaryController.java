@@ -785,6 +785,10 @@ public class PrimaryController {
         return folha;
     }
 
+    public void saida(){
+        System.exit(0);
+    }
+
     private void limparCamposConta() {
         txtNomeConta.clear();
         txtValorConta.clear();

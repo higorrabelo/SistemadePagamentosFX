@@ -19,7 +19,7 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("primary"), 960, 640);
+        scene = new Scene(loadFXML("primary"), 1720, 800);
         stage.setTitle("Controle de Contas");
         stage.setScene(scene);
         stage.show();

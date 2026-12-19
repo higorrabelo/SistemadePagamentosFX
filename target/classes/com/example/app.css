@@ -33,6 +33,15 @@
     -fx-font-weight: bold;
 }
 
+.btn-canto{
+    -fx-background-color: #2563eb;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-alignment: center-right;
+
+}
+
 .statusbar {
     -fx-background-color: #e5e7eb;
     -fx-border-color: #d1d5db transparent transparent transparent;
